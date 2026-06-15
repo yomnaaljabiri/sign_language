@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لغة الإشارة العربية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Cairo',sans-serif;
+    background:#f5f5f0;
+    color:#1a1a2e;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 16px;
+    gap:20px;
+  }
+
+  header { display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:#1a1a2e; }
+
+  .main-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    width:100%;
+    max-width:1100px;
+  }
+
+  .camera-wrap {
+    background:#fff;
+    border:1px solid #e2e2e8;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 2px 12px rgba(0,0,0,0.06);
+    min-height:300px;
+  }
+  #camImg {
+    width:100%;
+    display:block;
+  }
+  .letter-overlay {
+    position:absolute;
+    bottom:0; left:0; right:0;
+    background:linear-gradient(transparent, rgba(0,0,0,0.6));
+    padding:18px 20px 16px;
+    display:flex;
+    align-items:flex-end;
+    gap:14px;
+  }
+  .overlay-letter {
+    font-size:5rem; font-weight:900;
+    color:#fff; line-height:1;
+    text-shadow:0 2px 12px rgba(0,0,0,0.4);
+    min-width:80px; text-align:center;
+  }
+  .overlay-right { display:flex; flex-direction:column; gap:6px; flex:1; }
+  .overlay-conf { font-size:0.85rem; color:rgba(255,255,255,0.8); }
+  .ov-bar-label { font-size:0.72rem; color:rgba(255,255,255,0.7); margin-bottom:3px; }
+  .ov-track { width:100%; height:7px; background:rgba(255,255,255,0.2); border-radius:99px; overflow:hidden; }
+  .ov-fill { height:100%; border-radius:99px; transition:width 0.15s ease, background 0.3s; background:#f59e0b; }
+  .ov-fill.done { background:#10b981; }
+  .ov-fill.nohand { background:#ef4444; }
+
+  .right-panel { display:flex; flex-direction:column; gap:16px; }
+
+  .card {
+    background:#fff; border:1px solid #e2e2e8;
+    border-radius:20px; padding:16px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-size:0.75rem; color:#9ca3af;
+    text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;
+  }
+  .signs-img { width:100%; border-radius:10px; object-fit:contain; max-height:240px; }
+
+  .current-word {
+    font-size:2.6rem; font-weight:700; color:#4f46e5;
+    text-align:center; min-height:55px; letter-spacing:8px; word-break:break-all;
+  }
+
+  .words-list { display:flex; flex-direction:column; gap:8px; min-height:50px; }
+  .word-chip {
+    background:#f5f5f0; border:1px solid #e2e2e8;
+    border-radius:10px; padding:8px 14px;
+    font-size:1.2rem; color:#1a1a2e;
+    animation:fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+  .btn-row { display:flex; gap:10px; width:100%; max-width:1100px; }
+  button {
+    flex:1; padding:12px; border-radius:12px;
+    border:1px solid #e2e2e8; background:#fff;
+    color:#1a1a2e; font-family:'Cairo',sans-serif;
+    font-size:0.95rem; cursor:pointer;
+    transition:background 0.2s;
+    box-shadow:0 1px 4px rgba(0,0,0,0.05);
+  }
+  button:hover { background:#f5f5f0; }
+  button.danger { border-color:#fecaca; color:#dc2626; }
+  button.danger:hover { background:#fff5f5; }
+
+  .dot-row { display:flex; align-items:center; gap:7px; font-size:0.78rem; color:#9ca3af; padding:8px 0 0; }
+  .dot { width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulse 2s infinite; }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+</style>
+</head>
+<body>
+
+<header>
+ 
+  <h1>تحليل لغة الإشارة العربية </h1>
+</header>
+
+<div class="main-grid">
+
+  <div class="camera-wrap">
+    <img id="camImg" alt="camera">
+    <div class="letter-overlay">
+      <div class="overlay-letter" id="bigLetter">—</div>
+      <div class="overlay-right">
+        <div class="overlay-conf" id="confText"></div>
+        <div class="ov-bar-label">ثبات الحرف</div>
+        <div class="ov-track"><div class="ov-fill" id="progBar" style="width:0%"></div></div>
+        <div class="ov-bar-label" style="margin-top:5px">انتهاء الكلمة عند اختفاء اليد</div>
+        <div class="ov-track"><div class="ov-fill nohand" id="noHandBar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="card">
+      <div class="card-title">مرجع الحروف</div>
+      <img src="/signs" class="signs-img" alt="حروف لغة الإشارة">
+    </div>
+    <div class="card">
+      <div class="card-title">الكلمة الحالية</div>
+      <div class="current-word" id="currentWord">...</div>
+    </div>
+    <div class="card">
+      <div class="card-title">الكلمات المكتملة</div>
+      <div class="words-list" id="wordsList"></div>
+      <div class="dot-row"><div class="dot"></div><span>الكاميرا تعمل</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="btn-row">
+  <button onclick="flipCam()">🔄 عكس الكاميرا</button>
+  <button class="danger" onclick="clearAll()">🗑️ مسح الكل</button>
+</div>
+
+<script>
+  // Load video stream after page is ready
+  window.addEventListener('load', () => {
+    document.getElementById('camImg').src = '/video?' + Date.now();
+  });
+
+  async function poll() {
+    try {
+      const d = await (await fetch('/state')).json();
+      const el = document.getElementById('bigLetter');
+      el.textContent = d.letter || '—';
+      document.getElementById('confText').textContent = d.letter ? `ثقة: ${d.conf}%` : '';
+      const pb = document.getElementById('progBar');
+      pb.style.width = d.progress + '%';
+      pb.classList.toggle('done', d.progress >= 100);
+      document.getElementById('noHandBar').style.width = d.no_hand + '%';
+      document.getElementById('currentWord').textContent = d.current_word || '...';
+      document.getElementById('wordsList').innerHTML =
+        d.words.slice().reverse().map(w => `<div class="word-chip">${w}</div>`).join('');
+    } catch(e) {}
+    setTimeout(poll, 120);
+  }
+
+  async function clearAll() { await fetch('/clear', {method:'POST'}); }
+  async function flipCam()  { await fetch('/flip',  {method:'POST'}); }
+
+  poll();
+</script>
+</body>
+</html>

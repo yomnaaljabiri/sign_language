@@ -1,0 +1,19 @@
+# Model weights (too large for GitHub)
+*.pt
+dat/runs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Output images (optional — keep or remove)
+dat/*.png
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
