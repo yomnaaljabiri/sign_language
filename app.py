@@ -1,5 +1,5 @@
 from flask import Flask, Response, jsonify, send_from_directory
-import cv2, time, collections, threading
+import cv2, time, collections, threading, os
 from ultralytics import YOLO
 
 WEIGHTS    = os.path.join('dat', 'runs', 'arsl_yolov8n', 'weights', 'best.pt')
